@@ -6,6 +6,10 @@ on:
     paths:
       - 'VERSION'
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   release:
     uses: jeffersonlab/container-workflows/.github/workflows/gh-release.yaml@v2
