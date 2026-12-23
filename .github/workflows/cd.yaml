@@ -8,10 +8,14 @@ on:
 
 permissions:
   contents: read
-  packages: read
 
 jobs:
   release:
+    permissions:
+      # Create the tag and the GitHub release
+      contents: write
+      # Read the release notes from the merged pull request
+      pull-requests: read
     uses: jeffersonlab/container-workflows/.github/workflows/gh-release.yaml@v2
     secrets: inherit
 
